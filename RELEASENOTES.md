@@ -1,6 +1,22 @@
 ### 0.1.1
 
 
+feature: build as strict ANSI/ISO C11 and advertise the conformance claim
+
+* library now compiles as strict C11 (`-std=c11`, extensions and feature-test macros off), so any POSIX or BSD-only call becomes a compile error instead of passing silently
+* a standard given on the command line (e.g. ``-DCMAKE_C_STANDARD=23`)` still wins, keeping other dialects testable
+* README now carries standard/apis/memory/threads badges and documents FetchContent-based integration for mulle-core and mulle-storage
+
+
+
+
+
+
+
+* Correct the arena vtable field from `realloc` to `reallocarray` and describe its overflow/zero-size error handling.
+* Update alignment documentation to reference ``MULLE_ARENA_DEFAULT_ALIGNMENT`` as `alignof( union `mulle_arena_max_align)`` instead of ``max_align_t`.`
+* Add a section for the `union `mulle_arena_max_align`` alignment helper type and its fields.
+
 
 * Correct the arena vtable field from `realloc` to `reallocarray` and describe its overflow/zero-size error handling.
 * Update alignment documentation to reference ``MULLE_ARENA_DEFAULT_ALIGNMENT`` as `alignof( union `mulle_arena_max_align)`` instead of ``max_align_t`.`
