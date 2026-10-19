@@ -1,37 +1,37 @@
 #
-# mulle-storage nodetype: ${MULLE__STORAGE_NODETYPE:-tar}
+# dlfcn-win32 nodetype: ${DLFCN__WIN32_NODETYPE:-tar}
 #
-export MULLE__STORAGE_NODETYPE="git"
+export DLFCN__WIN32_NODETYPE="git"
 
 
 #
-# mulle-storage url: ${MULLE__STORAGE_URL:-https://github.com/mulle-c/mulle-storage/archive/${MULLE_TAG}.tar.gz}
+# dlfcn-win32 url: ${DLFCN__WIN32_URL:-https://github.com/mulle-core/dlfcn-win32/archive/refs/tags/${MULLE_TAG}.tar.gz}
 #
-export MULLE__STORAGE_URL="https://github.com/mulle-c/mulle-storage.git"
+export DLFCN__WIN32_URL="https://github.com/mulle-core/dlfcn-win32.git"
 
 
 #
-# mulle-storage branch: ${MULLE__STORAGE_BRANCH}
+# dlfcn-win32 branch: ${DLFCN__WIN32_BRANCH}
 #
-export MULLE__STORAGE_BRANCH="prerelease"
+export DLFCN__WIN32_BRANCH="prerelease"
 
 
 #
-# mulle-container nodetype: ${MULLE__CONTAINER_NODETYPE:-tar}
+# libbacktrace nodetype: ${LIBBACKTRACE_NODETYPE:-tar}
 #
-export MULLE__CONTAINER_NODETYPE="git"
+export LIBBACKTRACE_NODETYPE="git"
 
 
 #
-# mulle-container url: ${MULLE__CONTAINER_URL:-https://github.com/mulle-c/mulle-container/archive/${MULLE_TAG}.tar.gz}
+# libbacktrace url: ${LIBBACKTRACE_URL:-https://github.com/mulle-core/libbacktrace/archive/${MULLE_TAG}.tar.gz}
 #
-export MULLE__CONTAINER_URL="https://github.com/mulle-c/mulle-container.git"
+export LIBBACKTRACE_URL="https://github.com/mulle-core/libbacktrace.git"
 
 
 #
-# mulle-container branch: ${MULLE__CONTAINER_BRANCH}
+# libbacktrace branch: ${LIBBACKTRACE_BRANCH}
 #
-export MULLE__CONTAINER_BRANCH="prerelease"
+export LIBBACKTRACE_BRANCH="prerelease"
 
 
 #
@@ -53,111 +53,21 @@ export MULLE__ALLOCATOR_BRANCH="prerelease"
 
 
 #
-# mulle-c11 nodetype: ${MULLE__C11_NODETYPE:-tar}
+# mulle-atexit nodetype: ${MULLE__ATEXIT_NODETYPE:-tar}
 #
-export MULLE__C11_NODETYPE="git"
+export MULLE__ATEXIT_NODETYPE="git"
 
 
 #
-# mulle-c11 url: ${MULLE__C11_URL:-https://github.com/mulle-c/mulle-c11/archive/${MULLE_TAG}.tar.gz}
+# mulle-atexit url: ${MULLE__ATEXIT_URL:-https://github.com/mulle-core/mulle-atexit/archive/${MULLE_TAG}.tar.gz}
 #
-export MULLE__C11_URL="https://github.com/mulle-c/mulle-c11.git"
+export MULLE__ATEXIT_URL="https://github.com/mulle-core/mulle-atexit.git"
 
 
 #
-# mulle-c11 branch: ${MULLE__C11_BRANCH}
+# mulle-atexit branch: ${MULLE__ATEXIT_BRANCH}
 #
-export MULLE__C11_BRANCH="prerelease"
-
-
-#
-# mulle-data nodetype: ${MULLE__DATA_NODETYPE:-tar}
-#
-export MULLE__DATA_NODETYPE="git"
-
-
-#
-# mulle-data url: ${MULLE__DATA_URL:-https://github.com/mulle-c/mulle-data/archive/${MULLE_TAG}.tar.gz}
-#
-export MULLE__DATA_URL="https://github.com/mulle-c/mulle-data.git"
-
-
-#
-# mulle-data branch: ${MULLE__DATA_BRANCH}
-#
-export MULLE__DATA_BRANCH="prerelease"
-
-
-#
-# mulle-testallocator nodetype: ${MULLE__TESTALLOCATOR_NODETYPE:-tar}
-#
-export MULLE__TESTALLOCATOR_NODETYPE="git"
-
-
-#
-# mulle-testallocator url: ${MULLE__TESTALLOCATOR_URL:-https://github.com/mulle-core/mulle-testallocator/archive/${MULLE_TAG}.tar.gz}
-#
-export MULLE__TESTALLOCATOR_URL="https://github.com/mulle-core/mulle-testallocator.git"
-
-
-#
-# mulle-testallocator branch: ${MULLE__TESTALLOCATOR_BRANCH}
-#
-export MULLE__TESTALLOCATOR_BRANCH="prerelease"
-
-
-#
-# mulle-dlfcn nodetype: ${MULLE__DLFCN_NODETYPE:-tar}
-#
-export MULLE__DLFCN_NODETYPE="git"
-
-
-#
-# mulle-dlfcn url: ${MULLE__DLFCN_URL:-https://github.com/mulle-core/mulle-dlfcn/archive/${MULLE_TAG}.tar.gz}
-#
-export MULLE__DLFCN_URL="https://github.com/mulle-core/mulle-dlfcn.git"
-
-
-#
-# mulle-dlfcn branch: ${MULLE__DLFCN_BRANCH}
-#
-export MULLE__DLFCN_BRANCH="prerelease"
-
-
-#
-# dlfcn-win32 nodetype: ${DLFCN__WIN32_NODETYPE:-tar}
-#
-export DLFCN__WIN32_NODETYPE="git"
-
-
-#
-# dlfcn-win32 url: ${DLFCN__WIN32_URL:-https://github.com/mulle-core/dlfcn-win32/archive/refs/tags/${MULLE_TAG}.tar.gz}
-#
-export DLFCN__WIN32_URL="https://github.com/mulle-core/dlfcn-win32.git"
-
-
-#
-# dlfcn-win32 branch: ${DLFCN__WIN32_BRANCH}
-#
-export DLFCN__WIN32_BRANCH="prerelease"
-
-
-#
-# mulle-thread nodetype: ${MULLE__THREAD_NODETYPE:-tar}
-#
-export MULLE__THREAD_NODETYPE="git"
-
-
-#
-# mulle-thread url: ${MULLE__THREAD_URL:-https://github.com/mulle-concurrent/mulle-thread/archive/${MULLE_TAG}.tar.gz}
-#
-export MULLE__THREAD_URL="https://github.com/mulle-concurrent/mulle-thread.git"
-
-
-#
-# mulle-thread branch: ${MULLE__THREAD_BRANCH}
-#
-export MULLE__THREAD_BRANCH="prerelease"
+export MULLE__ATEXIT_BRANCH="prerelease"
 
 
 #
@@ -179,21 +89,75 @@ export MULLE__ATINIT_BRANCH="prerelease"
 
 
 #
-# mulle-atexit nodetype: ${MULLE__ATEXIT_NODETYPE:-tar}
+# mulle-c11 nodetype: ${MULLE__C11_NODETYPE:-tar}
 #
-export MULLE__ATEXIT_NODETYPE="git"
+export MULLE__C11_NODETYPE="git"
 
 
 #
-# mulle-atexit url: ${MULLE__ATEXIT_URL:-https://github.com/mulle-core/mulle-atexit/archive/${MULLE_TAG}.tar.gz}
+# mulle-c11 url: ${MULLE__C11_URL:-https://github.com/mulle-c/mulle-c11/archive/${MULLE_TAG}.tar.gz}
 #
-export MULLE__ATEXIT_URL="https://github.com/mulle-core/mulle-atexit.git"
+export MULLE__C11_URL="https://github.com/mulle-c/mulle-c11.git"
 
 
 #
-# mulle-atexit branch: ${MULLE__ATEXIT_BRANCH}
+# mulle-c11 branch: ${MULLE__C11_BRANCH}
 #
-export MULLE__ATEXIT_BRANCH="prerelease"
+export MULLE__C11_BRANCH="prerelease"
+
+
+#
+# mulle-container nodetype: ${MULLE__CONTAINER_NODETYPE:-tar}
+#
+export MULLE__CONTAINER_NODETYPE="git"
+
+
+#
+# mulle-container url: ${MULLE__CONTAINER_URL:-https://github.com/mulle-c/mulle-container/archive/${MULLE_TAG}.tar.gz}
+#
+export MULLE__CONTAINER_URL="https://github.com/mulle-c/mulle-container.git"
+
+
+#
+# mulle-container branch: ${MULLE__CONTAINER_BRANCH}
+#
+export MULLE__CONTAINER_BRANCH="prerelease"
+
+
+#
+# mulle-data nodetype: ${MULLE__DATA_NODETYPE:-tar}
+#
+export MULLE__DATA_NODETYPE="git"
+
+
+#
+# mulle-data url: ${MULLE__DATA_URL:-https://github.com/mulle-c/mulle-data/archive/${MULLE_TAG}.tar.gz}
+#
+export MULLE__DATA_URL="https://github.com/mulle-c/mulle-data.git"
+
+
+#
+# mulle-data branch: ${MULLE__DATA_BRANCH}
+#
+export MULLE__DATA_BRANCH="prerelease"
+
+
+#
+# mulle-dlfcn nodetype: ${MULLE__DLFCN_NODETYPE:-tar}
+#
+export MULLE__DLFCN_NODETYPE="git"
+
+
+#
+# mulle-dlfcn url: ${MULLE__DLFCN_URL:-https://github.com/mulle-core/mulle-dlfcn/archive/${MULLE_TAG}.tar.gz}
+#
+export MULLE__DLFCN_URL="https://github.com/mulle-core/mulle-dlfcn.git"
+
+
+#
+# mulle-dlfcn branch: ${MULLE__DLFCN_BRANCH}
+#
+export MULLE__DLFCN_BRANCH="prerelease"
 
 
 #
@@ -215,20 +179,56 @@ export MULLE__STACKTRACE_BRANCH="prerelease"
 
 
 #
-# libbacktrace nodetype: ${LIBBACKTRACE_NODETYPE:-tar}
+# mulle-storage nodetype: ${MULLE__STORAGE_NODETYPE:-tar}
 #
-export LIBBACKTRACE_NODETYPE="git"
+export MULLE__STORAGE_NODETYPE="git"
 
 
 #
-# libbacktrace url: ${LIBBACKTRACE_URL:-https://github.com/mulle-core/libbacktrace/archive/${MULLE_TAG}.tar.gz}
+# mulle-storage url: ${MULLE__STORAGE_URL:-https://github.com/mulle-c/mulle-storage/archive/${MULLE_TAG}.tar.gz}
 #
-export LIBBACKTRACE_URL="https://github.com/mulle-core/libbacktrace.git"
+export MULLE__STORAGE_URL="https://github.com/mulle-c/mulle-storage.git"
 
 
 #
-# libbacktrace branch: ${LIBBACKTRACE_BRANCH}
+# mulle-storage branch: ${MULLE__STORAGE_BRANCH}
 #
-export LIBBACKTRACE_BRANCH="prerelease"
+export MULLE__STORAGE_BRANCH="prerelease"
+
+
+#
+# mulle-testallocator nodetype: ${MULLE__TESTALLOCATOR_NODETYPE:-tar}
+#
+export MULLE__TESTALLOCATOR_NODETYPE="git"
+
+
+#
+# mulle-testallocator url: ${MULLE__TESTALLOCATOR_URL:-https://github.com/mulle-core/mulle-testallocator/archive/${MULLE_TAG}.tar.gz}
+#
+export MULLE__TESTALLOCATOR_URL="https://github.com/mulle-core/mulle-testallocator.git"
+
+
+#
+# mulle-testallocator branch: ${MULLE__TESTALLOCATOR_BRANCH}
+#
+export MULLE__TESTALLOCATOR_BRANCH="prerelease"
+
+
+#
+# mulle-thread nodetype: ${MULLE__THREAD_NODETYPE:-tar}
+#
+export MULLE__THREAD_NODETYPE="git"
+
+
+#
+# mulle-thread url: ${MULLE__THREAD_URL:-https://github.com/mulle-concurrent/mulle-thread/archive/${MULLE_TAG}.tar.gz}
+#
+export MULLE__THREAD_URL="https://github.com/mulle-concurrent/mulle-thread.git"
+
+
+#
+# mulle-thread branch: ${MULLE__THREAD_BRANCH}
+#
+export MULLE__THREAD_BRANCH="prerelease"
 
 

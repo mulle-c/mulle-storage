@@ -1,22 +1,4 @@
 #
-# mulle-container nodetype: ${MULLE__CONTAINER_NODETYPE:-tar}
-#
-export MULLE__CONTAINER_NODETYPE="git"
-
-
-#
-# mulle-container url: ${MULLE__CONTAINER_URL:-https://github.com/mulle-c/mulle-container/archive/${MULLE_TAG}.tar.gz}
-#
-export MULLE__CONTAINER_URL="https://github.com/mulle-c/mulle-container.git"
-
-
-#
-# mulle-container branch: ${MULLE__CONTAINER_BRANCH}
-#
-export MULLE__CONTAINER_BRANCH="prerelease"
-
-
-#
 # mulle-allocator nodetype: ${MULLE__ALLOCATOR_NODETYPE:-tar}
 #
 export MULLE__ALLOCATOR_NODETYPE="git"
@@ -50,6 +32,24 @@ export MULLE__C11_URL="https://github.com/mulle-c/mulle-c11.git"
 # mulle-c11 branch: ${MULLE__C11_BRANCH}
 #
 export MULLE__C11_BRANCH="prerelease"
+
+
+#
+# mulle-container nodetype: ${MULLE__CONTAINER_NODETYPE:-tar}
+#
+export MULLE__CONTAINER_NODETYPE="git"
+
+
+#
+# mulle-container url: ${MULLE__CONTAINER_URL:-https://github.com/mulle-c/mulle-container/archive/${MULLE_TAG}.tar.gz}
+#
+export MULLE__CONTAINER_URL="https://github.com/mulle-c/mulle-container.git"
+
+
+#
+# mulle-container branch: ${MULLE__CONTAINER_BRANCH}
+#
+export MULLE__CONTAINER_BRANCH="prerelease"
 
 
 #
