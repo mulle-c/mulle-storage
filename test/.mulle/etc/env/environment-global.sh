@@ -52,3 +52,9 @@ export MULLE_SDE_CLEAN_DEFAULT="mulle-storage"
 export MULLE_SDE_CLEAN_BEFORE_CRAFT="YES"
 
 
+#
+#
+#
+export MULLE__STORAGE_URL="/home/src/srcO/mulle-c/mulle-storage"
+
+

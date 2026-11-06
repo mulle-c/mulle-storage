@@ -187,7 +187,7 @@ export MULLE__STORAGE_NODETYPE="git"
 #
 # mulle-storage url: ${MULLE__STORAGE_URL:-https://github.com/mulle-c/mulle-storage/archive/${MULLE_TAG}.tar.gz}
 #
-export MULLE__STORAGE_URL="https://github.com/mulle-c/mulle-storage.git"
+
 
 
 #
