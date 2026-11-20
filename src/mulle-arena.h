@@ -64,7 +64,7 @@
 // Fixed-capacity (static) arena:
 //   Initialize with `_mulle_arena_init_fixed` to preallocate one page of an
 //   exact byte budget and never grow. Allocate from it with
-//   `_mulle_arena_alloc_nofail`, which returns NULL when the request does not
+//   `_mulle_arena_try_alloc`, which returns NULL when the request does not
 //   fit (alignment padding counts against the budget) instead of growing. The
 //   fatal `_mulle_arena_alloc` path and the allocator interface still abort on
 //   exhaustion. `_rewind`/non-freeing `_reset_*` keep and zero the single page;
@@ -220,10 +220,11 @@ static inline void
  *
  * One single page of exactly `capacity` usable bytes is allocated once and the
  * arena never grows. Allocation that does not fit the remaining space is
- * reported through `_mulle_arena_alloc_nofail` (returns NULL) rather than by
+ * reported through `_mulle_arena_try_alloc` (returns NULL) rather than by
  * growing. The fatal `_mulle_arena_alloc` path and the allocator interface
- * still abort on exhaustion (via the failure handler), so use `_alloc_nofail`
- * when you want to reject a request as an ordinary result.
+ * still abort on exhaustion (via the failure handler), so use
+ * `_mulle_arena_try_alloc` when you want to reject a request as an ordinary
+ * result.
  *
  * Alignment padding counts against the capacity, so a largish alignment can
  * make a request fail even though its payload alone would fit.
@@ -525,9 +526,9 @@ static inline void *
  */
 MULLE_C_NONNULL_FIRST
 static inline void *
-   _mulle_arena_alloc_nofail( struct mulle_arena *arena,
-                              size_t size,
-                              unsigned int alignment)
+   _mulle_arena_try_alloc( struct mulle_arena *arena,
+                           size_t size,
+                           unsigned int alignment)
 {
    char   *aligned;
    char   *end;
@@ -962,13 +963,13 @@ static inline void *
 
 
 static inline void *
-   mulle_arena_alloc_nofail( struct mulle_arena *arena,
-                             size_t size,
-                             unsigned int alignment)
+   mulle_arena_try_alloc( struct mulle_arena *arena,
+                          size_t size,
+                          unsigned int alignment)
 {
    if( ! arena)
       return( NULL);
-   return( _mulle_arena_alloc_nofail( arena, size, alignment));
+   return( _mulle_arena_try_alloc( arena, size, alignment));
 }
 
 

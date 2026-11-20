@@ -2,13 +2,13 @@
 // fixed.c - fixed-capacity (static) mulle_arena.
 //
 // A fixed arena preallocates one page, never grows, and reports exhaustion
-// through _mulle_arena_alloc_nofail. This pins:
+// through _mulle_arena_try_alloc. This pins:
 //   - exact-fit success and one-byte-over failure
 //   - alignment padding counts against the capacity
 //   - no page growth ever happens
 //   - the fatal _mulle_arena_alloc path aborts when exhausted
 //   - rewind / reset keep the arena usable and zeroed
-//   - a growing arena still answers alloc_nofail like alloc
+//   - a growing arena still answers try_alloc like alloc
 //
 #include <mulle-storage/mulle-storage.h>
 
@@ -107,7 +107,7 @@ int  main( int argc, char *argv[])
       abort();
 
    // exact-fit success, memory zeroed
-   p = _mulle_arena_alloc_nofail( &arena, 256, 8);
+   p = _mulle_arena_try_alloc( &arena, 256, 8);
    if( ! p)
       abort();
    check_zeroed( p, 256);
@@ -116,7 +116,7 @@ int  main( int argc, char *argv[])
 
    // fill the rest (accounting for possible alignment padding) until it bails
    reserved = 256;
-   while( (q = _mulle_arena_alloc_nofail( &arena, 8, 8)))
+   while( (q = _mulle_arena_try_alloc( &arena, 8, 8)))
       reserved += 8;
 
    // the arena never grew past one page
@@ -126,12 +126,12 @@ int  main( int argc, char *argv[])
       abort();
 
    // one more byte can not fit
-   if( _mulle_arena_alloc_nofail( &arena, 1, 1))
+   if( _mulle_arena_try_alloc( &arena, 1, 1))
       abort();
 
    // rewind makes it usable and zeroed again, same page
    _mulle_arena_rewind( &arena);
-   q = _mulle_arena_alloc_nofail( &arena, CAPACITY, 1);
+   q = _mulle_arena_try_alloc( &arena, CAPACITY, 1);
    if( q != p)
       abort();
    check_zeroed( q, CAPACITY);
@@ -141,26 +141,26 @@ int  main( int argc, char *argv[])
    // for the full capacity may or may not fit depending on the page base
    // alignment, but must never overflow.
    budget = 0;
-   while( (q = _mulle_arena_alloc_nofail( &arena, 1,
-                                          MULLE_ARENA_DEFAULT_ALIGNMENT)))
+   while( (q = _mulle_arena_try_alloc( &arena, 1,
+                                       MULLE_ARENA_DEFAULT_ALIGNMENT)))
       budget++;
    if( budget > CAPACITY)
       abort();
    _mulle_arena_rewind( &arena);
 
    // invalid requests are rejected, not fatal
-   if( _mulle_arena_alloc_nofail( &arena, 0, 1))
+   if( _mulle_arena_try_alloc( &arena, 0, 1))
       abort();
-   if( _mulle_arena_alloc_nofail( &arena, 8, 3))
+   if( _mulle_arena_try_alloc( &arena, 8, 3))
       abort();
-   if( _mulle_arena_alloc_nofail( &arena, 8, 0))
+   if( _mulle_arena_try_alloc( &arena, 8, 0))
       abort();
    // an absurd size is rejected via the overflow guard, not attempted
-   if( _mulle_arena_alloc_nofail( &arena, SIZE_MAX, 1))
+   if( _mulle_arena_try_alloc( &arena, SIZE_MAX, 1))
       abort();
 
    // the exact-capacity-high-water path: fill to the brim, then a single byte
-   // over must fail via alloc_nofail but abort via the fatal alloc path.
+   // over must fail via try_alloc but abort via the fatal alloc path.
    _mulle_arena_rewind( &arena);
 
    // the fatal paths abort (via the failure handler). verify in a child so we
@@ -175,7 +175,7 @@ int  main( int argc, char *argv[])
    _mulle_arena_reset_keep_pages( &arena, 1);
    if( _mulle_arena_get_page_count( &arena) != 1)
       abort();
-   q = _mulle_arena_alloc_nofail( &arena, 128, 8);
+   q = _mulle_arena_try_alloc( &arena, 128, 8);
    if( ! q)
       abort();
    check_zeroed( q, 128);
@@ -184,7 +184,7 @@ int  main( int argc, char *argv[])
    _mulle_arena_reset( &arena);
    if( _mulle_arena_get_page_count( &arena) != 0)
       abort();
-   q = _mulle_arena_alloc_nofail( &arena, 128, 8);
+   q = _mulle_arena_try_alloc( &arena, 128, 8);
    if( ! q)
       abort();
    if( _mulle_arena_get_page_count( &arena) != 1)
@@ -217,11 +217,11 @@ int  main( int argc, char *argv[])
       abort();
    _mulle_arena_done( &arena);
 
-   // a growing arena still answers alloc_nofail like alloc
+   // a growing arena still answers try_alloc like alloc
    _mulle_arena_init( &arena, 128, NULL);
    for( i = 0; i < 40; i++)
    {
-      q = _mulle_arena_alloc_nofail( &arena, 100, 1);
+      q = _mulle_arena_try_alloc( &arena, 100, 1);
       if( ! q)
          abort();
       check_zeroed( q, 100);
