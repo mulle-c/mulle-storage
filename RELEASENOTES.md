@@ -1,3 +1,33 @@
+# 1.0.0
+
+
+* README now shows how to fetch mulle-c11, mulle-allocator and mulle-data with FetchContent
+
+
+
+* rename ``mulle_arena_alloc_nofail`` / ``_mulle_arena_alloc_nofail`` to ``mulle_arena_try_alloc`` / ``_mulle_arena_try_alloc`` **BREAKING**
+* clearer name conveying that the allocating call returns `NULL` on failure instead of aborting
+
+
+feature: add fixed-capacity (static) arena mode
+
+* new ``_mulle_arena_init_fixed`` preallocates a single page of an exact byte budget and never grows
+* new ``_mulle_arena_alloc_nofail`` returns NULL on exhaustion or invalid request instead of aborting; delegates to ``_mulle_arena_alloc`` on growing arenas
+* new ``_mulle_arena_get_capacity`` reports the fixed byte budget (0 for growing arenas)
+* NULL-safe wrappers ``mulle_arena_init_fixed`,` ``mulle_arena_alloc_nofail`,` ``mulle_arena_get_capacity``
+* alignment padding counts against the capacity; fatal ``_alloc`/allocator` paths still abort on exhaustion
+* rewind and non-freeing resets keep and zero the single page, a freeing reset reallocates it lazily
+
+
+
+
+
+
+
+  zeroed once per page at reclaim `(new_page` reuse) and at reset (page 0),
+  and freed/rewound blocks are zeroed through their real size.
+
+
 ### 0.1.1
 
 
