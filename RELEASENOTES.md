@@ -1,6 +1,15 @@
 # 1.0.0
 
 
+* dependency resolution is now skipped outside the link phase, so a parallel
+  multi-phase craft no longer aborts during configure with a
+  `"MULLE__FOO__LIBRARY` was not found" error before dependencies are built
+* header-only (INTERFACE) libraries no longer leak compile/link targets,
+  avoiding "target is not built by this project" errors and stale values from
+  a previous library in the same project
+
+
+
 * README now shows how to fetch mulle-c11, mulle-allocator and mulle-data with FetchContent
 
 
