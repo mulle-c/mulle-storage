@@ -1,6 +1,11 @@
 # 1.0.0
 
 
+
+
+
+
+
 * dependency resolution is now skipped outside the link phase, so a parallel
   multi-phase craft no longer aborts during configure with a
   `"MULLE__FOO__LIBRARY` was not found" error before dependencies are built
